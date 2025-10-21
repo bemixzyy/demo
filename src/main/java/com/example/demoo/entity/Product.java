@@ -13,10 +13,14 @@ import lombok.*;
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+    @Column(name = "id", columnDefinition = "BIGINT")
+    private long id;
+    @Column(name = "name", columnDefinition = "VARCHAR(255)")
     private String name;
+    @Column(name = "description", columnDefinition = "TEXT")
     private String description;
-    private Double price;
-    private Integer quantity;
+    @Column(name = "price", columnDefinition = "DECIMAL")
+    private double price;
+    @Column(name = "status", columnDefinition = "TINYINT")
+    private int status;
 }
